@@ -1074,7 +1074,7 @@ Datum bson_as_text(PG_FUNCTION_ARGS)
 		break;		
 	    }
 	    case BSON_TYPE_INT64: {
-		int64_t v = bson_iter_int64(&target);
+		int64 v = bson_iter_int64(&target);  // PG's int64: what INT64_FORMAT matches
 		sprintf(valbuf, INT64_FORMAT, v);
 		txt = valbuf;
 		break;		
